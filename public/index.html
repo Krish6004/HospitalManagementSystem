@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare | Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>MedCare Portal</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Patient Records Management</p>
+            </div>
+            <div id="stats" class="badge">Checking connection...</div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Sidebar: Registration Form -->
+            <section class="sidebar">
+                <div class="card">
+                    <h2 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Register New Patient</h2>
+                    <form id="patientForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter patient name" required>
+                        </div>
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" placeholder="Age" required min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" placeholder="Contact number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="disease">Disease / Diagnosis</label>
+                            <input type="text" id="disease" placeholder="Main diagnosis" required>
+                        </div>
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="doctorAssigned">Assigned Doctor</label>
+                                <input type="text" id="doctorAssigned" placeholder="Doctor name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="roomNumber">Room Number</label>
+                                <input type="text" id="roomNumber" placeholder="e.g. 101-A">
+                            </div>
+                        </div>
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="patientType">Patient Type</label>
+                                <select id="patientType" required>
+                                    <option value="Inpatient">Inpatient</option>
+                                    <option value="Outpatient">Outpatient</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <select id="status">
+                                    <option value="Admitted">Admitted</option>
+                                    <option value="Discharged">Discharged</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; justify-content: center; margin-top: 1rem;">
+                            <i class="fas fa-user-plus"></i> Register Patient
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Main Content: Patient List -->
+            <section class="content">
+                <div class="card">
+                    <div class="patient-list-header">
+                        <h2 style="font-size: 1.25rem;">Patient Records</h2>
+                        <div class="search-bar" style="width: 450px; display: flex; gap: 0.5rem;">
+                            <div style="position: relative; flex: 1;">
+                                <i class="fas fa-search"
+                                    style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                                <input type="text" id="searchName" placeholder="Name..." style="padding-left: 2.5rem;">
+                            </div>
+                            <div style="position: relative; flex: 1;">
+                                <i class="fas fa-stethoscope"
+                                    style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                                <input type="text" id="searchDisease" placeholder="Disease..."
+                                    style="padding-left: 2.5rem;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="patient-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Diagnosis</th>
+                                    <th>Doctor</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification"
+        style="position: fixed; bottom: 2rem; right: 2rem; padding: 1rem 2rem; border-radius: 1rem; display: none; z-index: 1000;">
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
