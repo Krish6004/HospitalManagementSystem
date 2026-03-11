@@ -58,7 +58,7 @@ const getPatientById = async (req, res, next) => {
 const updatePatient = async (req, res, next) => {
     try {
         const patient = await Patient.findByIdAndUpdate(req.params.id, req.body, {
-            new: true,
+            returnDocument: 'after',
             runValidators: true
         });
         if (!patient) {
